@@ -1,0 +1,71 @@
+{
+  "collected_at": "2026-12-12T12:00:00+00:00",
+  "source": "sample-fixture",
+  "users": [
+    {
+      "user_name": "ci-legacy-user",
+      "has_console_access": true,
+      "mfa_enabled": false,
+      "direct_attached_policies": ["dev-admin-wildcard-policy"],
+      "access_keys": [
+        {
+          "status": "Active",
+          "created_at": "2026-06-01T00:00:00+00:00",
+          "last_used_at": "2026-08-01T00:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "user_name": "service-unused-key",
+      "has_console_access": false,
+      "mfa_enabled": false,
+      "direct_attached_policies": [],
+      "access_keys": [
+        {
+          "status": "Active",
+          "created_at": "2026-11-20T00:00:00+00:00",
+          "last_used_at": null
+        }
+      ]
+    },
+    {
+      "user_name": "compliant-engineer",
+      "has_console_access": true,
+      "mfa_enabled": true,
+      "direct_attached_policies": [],
+      "access_keys": []
+    }
+  ],
+  "customer_policies": [
+    {
+      "policy_name": "dev-admin-wildcard-policy",
+      "arn": "arn:aws:iam::REDACTED_ACCOUNT_ID:policy/dev-admin-wildcard-policy",
+      "attachment_count": 1,
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": "*",
+            "Resource": "*"
+          }
+        ]
+      }
+    },
+    {
+      "policy_name": "scoped-secrets-reader",
+      "arn": "arn:aws:iam::REDACTED_ACCOUNT_ID:policy/scoped-secrets-reader",
+      "attachment_count": 1,
+      "document": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": ["secretsmanager:GetSecretValue"],
+            "Resource": "arn:aws:secretsmanager:us-east-1:REDACTED_ACCOUNT_ID:secret:demo-*"
+          }
+        ]
+      }
+    }
+  ]
+}

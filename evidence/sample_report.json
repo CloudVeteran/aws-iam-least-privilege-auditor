@@ -1,0 +1,72 @@
+{
+  "generated_at": "2026-12-12T14:17:51.677128+00:00",
+  "source": "sample-fixture",
+  "principals_redacted": true,
+  "summary": {
+    "users_evaluated": 3,
+    "customer_policies_evaluated": 2,
+    "total_findings": 6,
+    "by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 2,
+      "MEDIUM": 3,
+      "LOW": 0
+    }
+  },
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "control": "CIS AWS 1.16 / SOC 2 CC6.1",
+      "resource_type": "IAMPolicy",
+      "resource": "dev-admin-wildcard-policy",
+      "summary": "Customer-managed policy 'dev-admin-wildcard-policy' allows Action:* on Resource:* (attached to 1 principal(s)).",
+      "dry_run_remediation": "Replace 'dev-admin-wildcard-policy' with a scoped least-privilege policy and detach it from all principals before deleting unused versions.",
+      "finding_id": "IAM-001"
+    },
+    {
+      "severity": "HIGH",
+      "control": "CIS AWS 1.10 / SOC 2 CC6.1",
+      "resource_type": "IAMUser",
+      "resource": "iam-user-01",
+      "summary": "Console-enabled user 'iam-user-01' has no MFA device.",
+      "dry_run_remediation": "Require MFA registration for 'iam-user-01' or disable console login via 'aws iam delete-login-profile --user-name iam-user-01'.",
+      "finding_id": "IAM-002"
+    },
+    {
+      "severity": "HIGH",
+      "control": "CIS AWS 1.14 / SOC 2 CC6.1",
+      "resource_type": "IAMAccessKey",
+      "resource": "iam-user-01/key-1",
+      "summary": "Active access key for 'iam-user-01' is 194 days old (limit: 90 days).",
+      "dry_run_remediation": "Rotate or migrate 'iam-user-01' to short-lived IAM role/OIDC credentials, then deactivate and delete the aged key.",
+      "finding_id": "IAM-003"
+    },
+    {
+      "severity": "MEDIUM",
+      "control": "CIS AWS 1.15 / SOC 2 CC6.1",
+      "resource_type": "IAMUser",
+      "resource": "iam-user-01",
+      "summary": "User 'iam-user-01' has 1 policy(ies) attached directly instead of through an IAM group or role.",
+      "dry_run_remediation": "Move direct policies for 'iam-user-01' to a least-privilege IAM group or federated role, then detach user-level policies.",
+      "finding_id": "IAM-004"
+    },
+    {
+      "severity": "MEDIUM",
+      "control": "CIS AWS 1.12 / SOC 2 CC6.2",
+      "resource_type": "IAMAccessKey",
+      "resource": "iam-user-01/key-1",
+      "summary": "Active access key for 'iam-user-01' has been unused for 133 days (limit: 45 days).",
+      "dry_run_remediation": "Confirm with owner of 'iam-user-01', deactivate stale key, and remove after verifying no automated dependency breaks.",
+      "finding_id": "IAM-005"
+    },
+    {
+      "severity": "MEDIUM",
+      "control": "CIS AWS 1.12 / SOC 2 CC6.2",
+      "resource_type": "IAMAccessKey",
+      "resource": "iam-user-02/key-1",
+      "summary": "Active access key for 'iam-user-02' has never been used.",
+      "dry_run_remediation": "Deactivate unused access key for 'iam-user-02' after owner confirmation, then delete it after a 7-day soak window.",
+      "finding_id": "IAM-006"
+    }
+  ]
+}
