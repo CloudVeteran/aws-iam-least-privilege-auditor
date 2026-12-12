@@ -22,13 +22,24 @@ A read-only Python (`boto3`) compliance-as-code utility that evaluates AWS IAM p
 ## Quick Start
 
     python -m venv .venv
+
+Windows (PowerShell):
+
     .venv/Scripts/python.exe -m pip install -r requirements.txt
     .venv/Scripts/python.exe -m pytest -v
     .venv/Scripts/python.exe audit_iam.py --mode fixture --out-prefix evidence/sample
 
+macOS and Linux:
+
+    .venv/bin/python -m pip install -r requirements.txt
+    .venv/bin/python -m pytest -v
+    .venv/bin/python audit_iam.py --mode fixture --out-prefix evidence/sample
+
 To run read-only against your own AWS account (local output is excluded by `.gitignore`):
 
     .venv/Scripts/python.exe audit_iam.py --mode live --out-prefix evidence/live
+
+On macOS and Linux, use `.venv/bin/python` in place of `.venv/Scripts/python.exe`.
 
 ## Sample Output
 
