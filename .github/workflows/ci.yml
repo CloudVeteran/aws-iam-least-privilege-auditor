@@ -22,7 +22,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run unit tests
-        run: pytest -v
+        run: python -m pytest -v
 
       - name: Generate sample GRC compliance evidence
         run: python audit_iam.py --mode fixture --out-prefix evidence/ci_sample
