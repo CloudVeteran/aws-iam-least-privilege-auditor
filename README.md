@@ -2,6 +2,8 @@
 
 A read-only Python (`boto3`) compliance-as-code utility that evaluates AWS IAM posture against CIS AWS Foundations Benchmark v3.0 and SOC 2 CC6 controls, ranks findings by risk, masks sensitive identifiers automatically, and generates auditor-ready JSON and Markdown evidence plus a dry-run remediation plan.
 
+![AWS IAM Least-Privilege Auditor CI run log and sample findings summary](evidence/iam-auditor-overview.jpg)
+
 ## What It Checks
 
 | Severity | Control Mapping | Check |
